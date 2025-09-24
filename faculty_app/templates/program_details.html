@@ -1,0 +1,29 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<h2>{{ program.program_name }}</h2>
+<p>Code: {{ program.program_code }}</p>
+<p>Full Description: {{ program.about }}</p>
+
+<h3>Admissions Coordinator</h3>
+<p>Name: {{ program.name_of_the_recruitment_coordinator }}</p>
+<p>Contact: {{ program.contact_of_the_recruitment_coordinator }}</p>
+
+<h3>Graduating Department</h3>
+<p>
+    {% if program.id_of_the_graduating_department %}
+        <a href="{% url 'department_detail' program.id_of_the_graduating_department.id %}">
+            {{ program.id_of_the_graduating_department.name }}
+        </a>
+    {% else %}
+        No department assigned
+    {% endif %}
+</p>
+
+<h3>Disciplines</h3>
+<ul>
+    {% for discipline in program.get_disciplines_list %}
+    <li>{{ discipline }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
