@@ -1,0 +1,24 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<h2>{{ department.name }}</h2>
+<p>Head of Department: {{ department.head_of_department }}</p>
+
+<h3>Programs</h3>
+<ul>
+    {% for program in department.department_details.all %}
+    <li><a href="{% url 'program_detail' program.id %}">{{ program.program_name }}</a> ({{ program.program_code }})</li>
+    {% empty %}
+    <li>No programs associated with this department.</li>
+    {% endfor %}
+</ul>
+
+<h3>Professors</h3>
+<ul>
+    {% for professor in department.Professors.all %}
+    <li>{{ professor.prof_name }} - {{ professor.position }} ({{ professor.degree }})</li>
+    {% empty %}
+    <li>No professors in this department.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
